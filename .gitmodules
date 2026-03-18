@@ -1,0 +1,3 @@
+[submodule "aarch64-cpu"]
+	path = aarch64-cpu
+	url = https://github.com/rust-embedded/aarch64-cpu.git

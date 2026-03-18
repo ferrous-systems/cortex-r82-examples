@@ -1,0 +1,15 @@
+manifest-version = 1
+
+[products.ferrocene]
+release = "nightly-2026-03-05"
+packages = [
+    "cargo-${rustc-host}",
+    "clippy-${rustc-host}",
+    "llvm-tools-${rustc-host}",
+    "rust-src",
+    "rust-std-${rustc-host}",
+    "rust-std-aarch64r82-unknown-none",
+    "rust-std-aarch64v8r-unknown-none",
+    "rustc-${rustc-host}",
+    "rustfmt-${rustc-host}",
+]
