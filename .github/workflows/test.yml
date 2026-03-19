@@ -1,0 +1,37 @@
+name: Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: check out repository
+        uses: actions/checkout@v6
+        with:
+          submodules: true
+
+      - name: install FVP
+        run: |
+          mkdir /tmp/fvp
+          cd /tmp/fvp && curl -LO https://developer.arm.com/-/cdn-downloads/permalink/FVPs-Architecture/FM-11.30/FVP_Base_AEMv8R_11.30_27_Linux64.tgz
+          cd /tmp/fvp && tar xf FVP_Base_AEMv8R_11.30_27_Linux64.tgz
+
+      - name: install criticalup
+        run: |
+          curl --proto '=https' --tlsv1.2 -LsSf https://github.com/ferrocene/criticalup/releases/latest/download/criticalup-installer.sh | sh
+
+      - name: install Ferrocene
+        env:
+          CRITICALUP_TOKEN: ${{ secrets.CRITICALUP_TOKEN }}
+        run: |
+          criticalup install
+
+      - name: run tests
+        run: |
+          PATH="/tmp/fvp/AEMv8R_base_pkg/models/Linux64_GCC-9.3/:$PATH" cargo test
