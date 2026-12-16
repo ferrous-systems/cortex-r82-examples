@@ -32,6 +32,12 @@ jobs:
         run: |
           criticalup install
 
+      - name: Who am I?
+        run: |
+          pwd
+          whoami
+          id
+
       - name: run tests
         run: |
           PATH="/tmp/fvp/AEMv8R_base_pkg/models/Linux64_GCC-9.3/:$PATH" cargo test
